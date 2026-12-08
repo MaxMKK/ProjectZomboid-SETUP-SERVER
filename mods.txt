@@ -1,0 +1,5 @@
+# One mod per line: WorkshopID|ModID
+# WorkshopID is the number in the Steam Workshop URL.
+# ModID is the exact ID from the mod's mod.info file (not its display name).
+# Example (replace with the real IDs for the mod you want):
+# 1234567890|ExampleMod
