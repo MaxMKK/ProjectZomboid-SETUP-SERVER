@@ -1,35 +1,35 @@
-# เซิร์ฟเวอร์ Project Zomboid แบบ Dedicated (Windows)
+# Project Zomboid Dedicated Server (Windows)
 
-โฟลเดอร์นี้แยกจากเซิร์ฟเวอร์ Minecraft ที่อยู่ใน `26.3`
+This folder is separate from the Minecraft server in `26.3`.
 
-## ติดตั้งและเริ่มเซิร์ฟเวอร์
+## Install and start the server
 
-1. รัน `scripts\install-server.cmd` เพื่อดาวน์โหลด SteamCMD (หากยังไม่มี) และติดตั้งหรืออัปเดต Dedicated Server (แอป ID `380870`) ลงใน `server\`
-2. รัน `scripts\start-server.cmd` หนึ่งครั้งเพื่อสร้างไฟล์ตั้งค่าเริ่มต้น จากนั้นพิมพ์ `quit` ในคอนโซลเพื่อปิดเซิร์ฟเวอร์อย่างปลอดภัย
-3. แก้ไข `%USERPROFILE%\Zomboid\Server\servertest.ini` เพื่อตั้งชื่อเซิร์ฟเวอร์ รหัสผ่าน จำนวนผู้เล่น และตัวเลือกอื่น ๆ หากเปลี่ยนชื่อเซิร์ฟเวอร์ ให้แก้ `server-name.txt` และใช้ชื่อไฟล์ INI ให้ตรงกัน
-4. รายการใน `mods.txt` เตรียม Workshop collection `001` จำนวน 21 รายการไว้แล้ว หากแก้รายการ ให้รัน `scripts\apply-mods.cmd` ขณะที่เซิร์ฟเวอร์ปิดอยู่
-5. เริ่มเซิร์ฟเวอร์อีกครั้ง ระบบจะดาวน์โหลด Workshop items และเปิดใช้ Mod ID ตามที่ระบุ
+1. Run `scripts\install-server.cmd` to download SteamCMD (if needed) and install or update the Dedicated Server (App ID `380870`) in `server\`.
+2. Run `scripts\start-server.cmd` once to generate the default configuration. Then type `quit` in the console to stop the server safely.
+3. Edit `%USERPROFILE%\Zomboid\Server\servertest.ini` to configure the server name, password, player limit, and other options. If you change the server name, update `server-name.txt` and use the matching INI filename.
+4. `mods.txt` is preconfigured with the 21 items in Steam Workshop collection `001`. If you change the list, run `scripts\apply-mods.cmd` while the server is stopped.
+5. Start the server again. It will download the listed Workshop items and enable their Mod IDs.
 
-## เพิ่มม็อด
+## Adding mods
 
-แต่ละบรรทัดใน `mods.txt` ที่ไม่ใช่คอมเมนต์ ให้ใช้รูปแบบนี้:
+Use this format for each non-comment line in `mods.txt`:
 
 ```text
 WorkshopID|ModID
 ```
 
-ดู Workshop ID ซึ่งเป็นตัวเลขได้จาก URL ของม็อด และดู `ModID` จากไฟล์ `mod.info` หากม็อดมีหลายโฟลเดอร์ `mod.info` หรือมีหลายรุ่น ให้เพิ่มหนึ่งบรรทัดต่อหนึ่ง Mod ID โดยใช้ Workshop ID เดิม ม็อดที่เป็นส่วนเสริมหรือแผนที่ก็ต้องใส่ ID ด้วย ผู้เล่นทุกคนต้องใช้ม็อดที่เข้ากันได้และ Build เกมเดียวกับเซิร์ฟเวอร์
+Find the numeric Workshop ID in the mod's URL and the exact `ModID` in its `mod.info` file. If a Workshop item has multiple `mod.info` folders or variants, add one line for each Mod ID, using the same Workshop ID. Add dependencies and map mod IDs as well. All players must use compatible mods and the same game build as the server.
 
-`apply-mods.cmd` จะเขียนทั้ง `WorkshopItems=` และ `Mods=` ลงในไฟล์ INI และสร้างไฟล์สำรอง `.bak` ก่อนแก้ไข สำหรับ Build 42 สคริปต์จะเติม `\` นำหน้า Mod ID ให้อัตโนมัติ หาก `mods.txt` ไม่มีรายการ สคริปต์จะล้างรายการม็อดที่เปิดใช้งาน
+`apply-mods.cmd` writes both `WorkshopItems=` and `Mods=` to the server INI and creates a `.bak` backup before editing. For Build 42, the script automatically prefixes each Mod ID with `\`. If `mods.txt` contains no entries, the script clears the enabled mod lists.
 
-## หน่วยความจำ Java
+## Java memory
 
-ไฟล์ `memory-args.txt` กำหนดหน่วยความจำเริ่มต้นเป็น `-Xms4g -Xmx8g` เพื่อให้เหมาะกับเครื่อง RAM 15 GB ตาม crash log ที่ได้รับ และเหลือ RAM ให้ Windows กับโปรแกรมอื่น ปรับค่านี้ได้ตามหน่วยความจำของเครื่อง โดยไม่ควรกำหนด `Xmx` สูงกว่า RAM ที่มี สคริปต์เริ่มเซิร์ฟเวอร์เรียก Java โดยตรง จึงไม่ใช้ค่า `16G` ที่ตั้งไว้ใน `StartServer64.bat` ซึ่งทำให้ Java ขอ heap มากกว่า RAM ใน log ที่ส่งมา
+`memory-args.txt` sets the default Java memory to `-Xms4g -Xmx8g`. This is suitable for the 15 GB RAM shown in the crash log and leaves memory for Windows and other programs. Adjust it to match your system, and do not set `Xmx` higher than the available RAM. The server launcher calls Java directly, so it does not use the `16G` heap setting in `StartServer64.bat`, which exceeded the RAM shown in the log.
 
-## เครือข่าย
+## Networking
 
-อนุญาตหรือส่งต่อพอร์ต UDP `16261` และพอร์ตถัดไปตามจำนวนผู้เล่นที่ตั้งไว้ (มักเริ่มที่ `16262`) ตั้งค่าพอร์ตให้ตรงกันในไฟล์ INI, Windows Firewall และเราเตอร์ อย่าเปิด RCON สู่อินเทอร์เน็ต เว้นแต่จำเป็นต้องใช้และตั้งรหัสผ่านที่รัดกุม
+Allow or forward UDP port `16261` and the following ports based on the player limit (usually starting at `16262`). Set matching ports in the server INI, Windows Firewall, and your router. Do not expose RCON to the internet unless you need remote console access and have set a strong password.
 
-## อัปเดตเซิร์ฟเวอร์
+## Update the server
 
-ปิดเซิร์ฟเวอร์อย่างปลอดภัยก่อน แล้วรัน `scripts\update-server.cmd`
+Stop the server safely, then run `scripts\update-server.cmd`.
