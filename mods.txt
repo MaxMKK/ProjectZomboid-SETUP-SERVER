@@ -1,28 +1,5 @@
-# Steam Workshop collection 001 (21 items)
-# Format: WorkshopID|ModID. Dependencies are listed before mods that require them.
-# The helper writes Build 42 Mods= entries with a leading backslash.
-
-# Required libraries and mod dependencies
-3077900375|ChuckleberryFinnAlertSystem
-2896041179|errorMagnifier
-3171167894|damnlib
-
-# Collection items
-2866258937|MiniHealthPanel
-2503622437|SkillRecoveryJournal
-1299328280|1299328280/ToadTraits
-3461263912|CleanHotBar
-3330403100|KI5trailers
-2805630347|84merc
-2423906082|BCGTools
-2642541073|92amgeneralM998
-2566953935|86oshkoshP19A
-2875848298|BB_CommonSense
-3306168142|ConditionOnDash
-3570973322|89defender
-2377867605|ReducedWoodWeight2x41
-2950902979|EQUIPMENT_UI
-2847184718|ProximityInventory
-2544353492|P4HasBeenRead
-3682045254|UnifiedCarryWeightFramework
-3396446795|MoodleFramework
+# One mod per line: WorkshopID|ModID
+# WorkshopID is the number in the Steam Workshop URL.
+# ModID is the exact ID from the mod's mod.info file (not its display name).
+# Example (replace with the real IDs for the mod you want):
+# 1234567890|ExampleMod
