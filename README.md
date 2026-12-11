@@ -1,31 +1,35 @@
-# Project Zomboid Dedicated Server (Windows)
+# เซิร์ฟเวอร์ Project Zomboid แบบ Dedicated (Windows)
 
-This folder is separate from the Minecraft server in `26.3`.
+โฟลเดอร์นี้แยกจากเซิร์ฟเวอร์ Minecraft ที่อยู่ใน `26.3`
 
-## Install and start
+## ติดตั้งและเริ่มเซิร์ฟเวอร์
 
-1. Run `scripts\install-server.cmd`. It downloads SteamCMD if needed and installs/updates dedicated server app `380870` into `server\`.
-2. Run `scripts\start-server.cmd` once to create the default config, then type `quit` in the server console to stop cleanly.
-3. Edit `%USERPROFILE%\Zomboid\Server\servertest.ini` for the server name, password, player limit, and other settings. Change `server-name.txt` and the matching INI filename if you want a different server name.
-4. Add mods in `mods.txt`, then run `scripts\apply-mods.cmd` while the server is stopped.
-5. Start again. The server downloads the listed Workshop items and enables the matching Mod IDs.
+1. รัน `scripts\install-server.cmd` เพื่อดาวน์โหลด SteamCMD (หากยังไม่มี) และติดตั้งหรืออัปเดต Dedicated Server (แอป ID `380870`) ลงใน `server\`
+2. รัน `scripts\start-server.cmd` หนึ่งครั้งเพื่อสร้างไฟล์ตั้งค่าเริ่มต้น จากนั้นพิมพ์ `quit` ในคอนโซลเพื่อปิดเซิร์ฟเวอร์อย่างปลอดภัย
+3. แก้ไข `%USERPROFILE%\Zomboid\Server\servertest.ini` เพื่อตั้งชื่อเซิร์ฟเวอร์ รหัสผ่าน จำนวนผู้เล่น และตัวเลือกอื่น ๆ หากเปลี่ยนชื่อเซิร์ฟเวอร์ ให้แก้ `server-name.txt` และใช้ชื่อไฟล์ INI ให้ตรงกัน
+4. รายการใน `mods.txt` เตรียม Workshop collection `001` จำนวน 21 รายการไว้แล้ว หากแก้รายการ ให้รัน `scripts\apply-mods.cmd` ขณะที่เซิร์ฟเวอร์ปิดอยู่
+5. เริ่มเซิร์ฟเวอร์อีกครั้ง ระบบจะดาวน์โหลด Workshop items และเปิดใช้ Mod ID ตามที่ระบุ
 
-## Adding mods
+## เพิ่มม็อด
 
-Each non-comment line in `mods.txt` must use:
+แต่ละบรรทัดใน `mods.txt` ที่ไม่ใช่คอมเมนต์ ให้ใช้รูปแบบนี้:
 
 ```text
 WorkshopID|ModID
 ```
 
-Get the numeric Workshop ID from the item's URL. Get the exact `ModID` from the mod's `mod.info` file. For mods with multiple `mod.info` folders/build variants, add one line for each Mod ID while keeping the Workshop ID the same. Dependencies and map mods also need their IDs listed. Every player must use compatible mods and the same game build as the server.
+ดู Workshop ID ซึ่งเป็นตัวเลขได้จาก URL ของม็อด และดู `ModID` จากไฟล์ `mod.info` หากม็อดมีหลายโฟลเดอร์ `mod.info` หรือมีหลายรุ่น ให้เพิ่มหนึ่งบรรทัดต่อหนึ่ง Mod ID โดยใช้ Workshop ID เดิม ม็อดที่เป็นส่วนเสริมหรือแผนที่ก็ต้องใส่ ID ด้วย ผู้เล่นทุกคนต้องใช้ม็อดที่เข้ากันได้และ Build เกมเดียวกับเซิร์ฟเวอร์
 
-`apply-mods.cmd` writes both `WorkshopItems=` and `Mods=` in the server INI and creates a `.bak` copy before editing. An empty `mods.txt` clears the enabled mod lists.
+`apply-mods.cmd` จะเขียนทั้ง `WorkshopItems=` และ `Mods=` ลงในไฟล์ INI และสร้างไฟล์สำรอง `.bak` ก่อนแก้ไข สำหรับ Build 42 สคริปต์จะเติม `\` นำหน้า Mod ID ให้อัตโนมัติ หาก `mods.txt` ไม่มีรายการ สคริปต์จะล้างรายการม็อดที่เปิดใช้งาน
 
-## Network
+## หน่วยความจำ Java
 
-Allow/forward UDP `16261` and the following port(s) for the configured player limit (commonly `16262` onward). Configure the matching ports in the server INI and Windows Firewall/router. Do not expose RCON unless you set a strong password and need remote console access.
+ไฟล์ `memory-args.txt` กำหนดหน่วยความจำเริ่มต้นเป็น `-Xms4g -Xmx8g` เพื่อให้เหมาะกับเครื่อง RAM 15 GB ตาม crash log ที่ได้รับ และเหลือ RAM ให้ Windows กับโปรแกรมอื่น ปรับค่านี้ได้ตามหน่วยความจำของเครื่อง โดยไม่ควรกำหนด `Xmx` สูงกว่า RAM ที่มี สคริปต์เริ่มเซิร์ฟเวอร์เรียก Java โดยตรง จึงไม่ใช้ค่า `16G` ที่ตั้งไว้ใน `StartServer64.bat` ซึ่งทำให้ Java ขอ heap มากกว่า RAM ใน log ที่ส่งมา
 
-## Update
+## เครือข่าย
 
-Stop the server cleanly, then run `scripts\update-server.cmd`.
+อนุญาตหรือส่งต่อพอร์ต UDP `16261` และพอร์ตถัดไปตามจำนวนผู้เล่นที่ตั้งไว้ (มักเริ่มที่ `16262`) ตั้งค่าพอร์ตให้ตรงกันในไฟล์ INI, Windows Firewall และเราเตอร์ อย่าเปิด RCON สู่อินเทอร์เน็ต เว้นแต่จำเป็นต้องใช้และตั้งรหัสผ่านที่รัดกุม
+
+## อัปเดตเซิร์ฟเวอร์
+
+ปิดเซิร์ฟเวอร์อย่างปลอดภัยก่อน แล้วรัน `scripts\update-server.cmd`

@@ -28,8 +28,14 @@ function Set-IniValue([string]$Key, [string]$Value) {
     if (-not $found) { $lines.Add("$Key=$Value") }
 }
 Set-IniValue 'WorkshopItems' ($workshop -join ';')
-Set-IniValue 'Mods' ($mods -join ';')
+# Build 42 server INI entries use a leading backslash for each mod identifier.
+$build42Mods = @($mods | ForEach-Object { if ($_.StartsWith('\')) { $_ } else { "\$_" } })
+Set-IniValue 'Mods' ($build42Mods -join ';')
 $backup = "$IniPath.bak"
-Copy-Item -LiteralPath $IniPath -Destination $backup -Force
+if (Test-Path -LiteralPath $backup) {
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $backup = "$IniPath.$stamp.bak"
+}
+Copy-Item -LiteralPath $IniPath -Destination $backup
 Set-Content -LiteralPath $IniPath -Value $lines -Encoding UTF8
 Write-Host "Updated WorkshopItems ($($workshop.Count)) and Mods ($($mods.Count)). Backup: $backup"
